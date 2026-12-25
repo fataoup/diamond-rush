@@ -39,3 +39,9 @@ npm run dist:mac     # 构建 macOS (.dmg) 安装包
 npm run dist:win     # 构建 Windows (.exe NSIS + .zip) 安装包
 npm run dist:all     # 一次性构建 macOS + Windows 双端安装包
 ```
+
+## 贡献者（Contributors）
+
+- **[@fataoup](https://github.com/fataoup)** — 项目发起人、产品策划、测试验收与发布维护
+- **Antigravity (Google DeepMind AI Assistant)** — 架构设计、引擎与 40 关实现、像素图集与合成音频、双端打包协作开发
+
