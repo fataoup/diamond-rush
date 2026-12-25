@@ -1,0 +1,49 @@
+appId: com.diamondrush.remake
+productName: Diamond Rush
+copyright: Copyright © 2026 Diamond Rush Remake
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+asar: true
+mac:
+  category: public.app-category.adventure-games
+  icon: build/icon.icns
+  identity: null
+  target:
+    - target: dmg
+      arch:
+        - arm64
+dmg:
+  title: Diamond Rush
+  contents:
+    - x: 140
+      y: 180
+      type: file
+    - x: 400
+      y: 180
+      type: link
+      path: /Applications
+win:
+  icon: build/icon.ico
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Diamond Rush
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+artifactName: "${productName}-${version}-${os}-${arch}.${ext}"

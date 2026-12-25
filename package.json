@@ -1,0 +1,29 @@
+{
+  "name": "diamond-rush",
+  "productName": "Diamond Rush",
+  "version": "1.0.0",
+  "description": "Classic 2D action-puzzle adventure remake inspired by Nokia Symbian Diamond Rush — 40 stages across Angkor Wat, Bavaria, and Tibet.",
+  "author": "Diamond Rush Remake",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build:web": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "npm run build:web && npm run build:electron",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test": "vitest run",
+    "icons": "python3 scripts/generate_icons.py",
+    "start:electron": "npm run build && electron .",
+    "dist:mac": "npm run icons && npm run build && electron-builder --mac dmg --arm64",
+    "dist:win": "npm run icons && npm run build && electron-builder --win nsis zip --x64",
+    "dist:all": "npm run icons && npm run build && electron-builder --mac dmg --arm64 --win nsis zip --x64"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.3"
+  }
+}
